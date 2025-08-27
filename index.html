@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Bot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e5ddd5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .chat-container {
+      width: 400px;
+      height: 600px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .bubble {
+      max-width: 75%;
+      padding: 10px 15px;
+      border-radius: 20px;
+      margin: 5px 0;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+    .bot {
+      background: #f1f0f0;
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+    }
+    .user {
+      background: #4caf50;
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+    }
+    .options {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+    }
+    .btn {
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .buy { background: #4caf50; color: #fff; }
+    .sell { background: #2196f3; color: #fff; }
+    .rent { background: #ff9800; color: #fff; }
+
+    .car-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 10px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    .car-card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .car-card h4 { margin: 5px 0; }
+    .car-card p { font-size: 13px; color: #555; }
+    .car-card button {
+      margin-top: 8px;
+      padding: 6px 12px;
+      background: #ff5722;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    input[type="file"] {
+      margin-top: 8px;
+    }
+    .bubble img {
+      max-width: 200px;
+      border-radius: 10px;
+      margin-top: 5px;
+    }
+ .footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #555;
+    }
+
+    .footer a {
+      color: #E1306C;
+      text-decoration: none;
+      margin-left: 8px;
+      font-weight: bold;
+    }
+
+    .footer img {
+      width: 20px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+   .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-container">
+    <div class="chat-box" id="chatBox">
+      <div class="bubble bot">👋 Hello! What would you like to do today? (Buy / Sell / Rent)</div>
+    </div>
+    
+    <div class="options">
+      <button class="btn buy" onclick="buyCar()">Buy</button>
+      <button class="btn sell" onclick="sellCar()">Sell</button>
+      <button class="btn rent" onclick="rentCar()">Rent</button>
+    </div>
+     <div class="footer">
+    <p>© 2025 Laith Arabiat</p>
+    <p>
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"> 
+      <a href="https://www.instagram.com/laithdeveloper" target="_blank">@laithdeveloper</a>
+    </p>
+  </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    let pendingAction = null; 
+    let selectedCar = null;
+
+    function addMessage(text, sender="bot") {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble", sender);
+      bubble.innerHTML = text;
+      chatBox.appendChild(bubble);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function addFileUpload(action) {
+      pendingAction = action;
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble", "bot");
+      bubble.innerHTML = `
+        📄 Please upload your document before we continue: 
+        <input type="file" accept="image/*" onchange="handleFileUpload(event)">
+      `;
+      chatBox.appendChild(bubble);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          addMessage(`<strong>📄 Uploaded Document:</strong><br><img src="${e.target.result}" alt="document">`, "user");
+          showConfirmButton();
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function showConfirmButton() {
+      if (pendingAction === "buy") {
+        addMessage(`<button onclick='confirmBuy()'>Confirm Purchase</button>`);
+      } else if (pendingAction === "sell") {
+        addMessage(`<button onclick='confirmSell()'>Confirm Sale</button>`);
+      } else if (pendingAction === "rent") {
+        addMessage(`<button onclick="confirmRent()">Confirm Rent</button>`);
+      }
+    }
+
+    function buyCar() {
+      addMessage("Buy", "user");
+      addMessage("The cost of the car is $25,000.");
+      addFileUpload("buy");
+    }
+    function confirmBuy() {
+      addMessage("Confirm Purchase", "user");
+      addMessage("✅ Purchase completed successfully!");
+    }
+
+    function sellCar() {
+      addMessage("Sell", "user");
+      addMessage("The selling price is $20,000.");
+      addFileUpload("sell");
+    }
+    function confirmSell() {
+      addMessage("Confirm Sale", "user");
+      addMessage("✅ Car sold successfully!");
+    }
+
+    function rentCar() {
+      addMessage("Rent", "user");
+      addMessage(`
+        Here are some cars available for rent:
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1616788767015-f9d7f6209512?auto=format&fit=crop&w=800&q=80" alt="Tesla Model 3">
+          <h4>Tesla Model 3</h4>
+          <p>Electric, Autopilot, 300 miles range</p>
+          <p>Price: $80/day</p>
+          <button onclick="selectCar('Tesla Model 3')">Choose Tesla Model 3</button>
+        </div>
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1603384693873-8a8bf77ab8ed?auto=format&fit=crop&w=800&q=80" alt="BMW X5">
+          <h4>BMW X5</h4>
+          <p>Luxury SUV, 5 Seats, Automatic</p>
+          <p>Price: $120/day</p>
+          <button onclick="selectCar('BMW X5')">Choose BMW X5</button>
+        </div>
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1619451075033-7e49c72aa79c?auto=format&fit=crop&w=800&q=80" alt="Ford Mustang">
+          <h4>Ford Mustang</h4>
+          <p>Sports Car, V8 Engine, Convertible</p>
+          <p>Price: $150/day</p>
+          <button onclick="selectCar('Ford Mustang')">Choose Ford Mustang</button>
+        </div>
+      `);
+    }
+
+    function selectCar(car) {
+      selectedCar = car;
+      addMessage(`Selected: ${car}`, "user");
+      addMessage(`📌 You selected ${car}. Please upload your document to continue.`);
+      addFileUpload("rent");
+    }
+
+    function confirmRent() {
+      addMessage("Confirm Rent", "user");
+      addMessage(`✅ You successfully rented a ${selectedCar}!`);
+    }
+  </script>
+ 
+</body>
+</html>
