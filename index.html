@@ -3,107 +3,194 @@
 <head>
   <meta charset="UTF-8">
   <title>Car Bot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background: #e5ddd5;
+      font-family: 'Poppins', sans-serif;
+      background: #1a1a2e;
+      color: #fff;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      min-height: 100vh;
       margin: 0;
+      padding: 10px;
+      box-sizing: border-box;
     }
+
+    /* Import a futuristic font */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
     .chat-container {
-      width: 400px;
-      height: 600px;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 450px;
+      height: 90vh;
+      max-height: 700px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      position: relative;
     }
+
+    .chat-container::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 100px;
+      height: 100px;
+      background: #00f0ff;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+    }
+
+    .chat-container::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      background: #ff00ff;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.6;
+    }
+
     .chat-box {
       flex: 1;
-      padding: 15px;
+      padding: 20px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
+      background: #1a1a2e; /* Dark background for chat area */
+      border-top-left-radius: 25px;
+      border-top-right-radius: 25px;
+      z-index: 1;
     }
+
     .bubble {
-      max-width: 75%;
-      padding: 10px 15px;
+      max-width: 80%;
+      padding: 15px 20px;
       border-radius: 20px;
-      margin: 5px 0;
+      margin: 10px 0;
       line-height: 1.4;
       word-wrap: break-word;
+      animation: fadeIn 0.5s ease-in-out;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .bot {
-      background: #f1f0f0;
+      background: #2b2e4a;
       align-self: flex-start;
       border-bottom-left-radius: 5px;
     }
     .user {
-      background: #4caf50;
-      color: #fff;
+      background: #4a4e69;
       align-self: flex-end;
       border-bottom-right-radius: 5px;
     }
     .options {
       display: flex;
       justify-content: space-around;
-      padding: 10px;
-      border-top: 1px solid #ddd;
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      z-index: 1;
     }
     .btn {
-      padding: 8px 15px;
-      border-radius: 20px;
+      padding: 12px 25px;
+      border-radius: 30px;
       border: none;
       cursor: pointer;
-      transition: 0.3s;
+      transition: all 0.3s ease;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 15px;
+      flex: 1;
+      margin: 0 8px;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     }
-    .buy { background: #4caf50; color: #fff; }
-    .sell { background: #2196f3; color: #fff; }
-    .rent { background: #ff9800; color: #fff; }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+    .buy { background: #007bff; }
+    .sell { background: #28a745; }
+    .rent { background: #ffc107; }
 
     .car-card {
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-      padding: 10px;
-      margin: 10px 0;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      padding: 18px;
+      margin: 15px 0;
       text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .car-card:hover {
+      transform: translateY(-5px);
     }
     .car-card img {
       width: 100%;
-      border-radius: 8px;
-      margin-bottom: 8px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
     }
-    .car-card h4 { margin: 5px 0; }
-    .car-card p { font-size: 13px; color: #555; }
+    .car-card h4 { margin: 5px 0; font-size: 1.2em; color: #00f0ff; }
+    .car-card p { font-size: 14px; color: #aaa; }
     .car-card button {
-      margin-top: 8px;
-      padding: 6px 12px;
+      margin-top: 12px;
+      padding: 10px 20px;
       background: #ff5722;
       color: #fff;
       border: none;
-      border-radius: 6px;
+      border-radius: 10px;
       cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    .car-card button:hover {
+      background: #e64a19;
     }
     input[type="file"] {
-      margin-top: 8px;
+      margin-top: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      color: #fff;
     }
     .bubble img {
-      max-width: 200px;
-      border-radius: 10px;
-      margin-top: 5px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 15px;
+      margin-top: 8px;
     }
- .footer {
-      margin-top: 40px;
+    .footer {
+      margin-top: auto;
+      padding: 15px;
       text-align: center;
-      color: #555;
+      color: #777;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      z-index: 1;
     }
 
     .footer a {
@@ -118,8 +205,47 @@
       vertical-align: middle;
       margin-right: 6px;
     }
-   .hidden {
-      display: none;
+    
+    .loading-dots {
+      display: inline-block;
+      width: 20px;
+      text-align: left;
+    }
+
+    .loading-dots:after {
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: bottom;
+      -webkit-animation: ellipsis steps(4,end) 900ms infinite;
+      animation: ellipsis steps(4,end) 900ms infinite;
+      content: '\2026'; 
+      width: 0px;
+    }
+
+    @keyframes ellipsis {
+      to { width: 1.25em; }
+    }
+    
+    @media (max-width: 600px) {
+      .chat-container {
+        height: 95vh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      body {
+        padding: 0;
+      }
+      .options {
+        padding: 15px;
+      }
+      .btn {
+        font-size: 14px;
+        padding: 12px 12px;
+        border-radius: 25px;
+      }
+      .car-card img {
+        height: 160px;
+      }
     }
   </style>
 </head>
@@ -136,7 +262,7 @@
       <button class="btn rent" onclick="rentCar()">Rent</button>
     </div>
      <div class="footer">
-    <p>© 2025 Laith Arabiat</p>
+    <p><font color = "white">© 2025 Laith Arabiat</font></p>
     <p>
       <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"> 
       <a href="https://www.instagram.com/laithdeveloper" target="_blank">@laithdeveloper</a>
@@ -157,16 +283,36 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
+    function addTypingIndicator() {
+      const typingIndicator = document.createElement("div");
+      typingIndicator.id = "typing-indicator";
+      typingIndicator.classList.add("bubble", "bot");
+      typingIndicator.innerHTML = `Bot is typing<span class="loading-dots"></span>`;
+      chatBox.appendChild(typingIndicator);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const typingIndicator = document.getElementById("typing-indicator");
+      if (typingIndicator) {
+        typingIndicator.remove();
+      }
+    }
+
     function addFileUpload(action) {
       pendingAction = action;
-      const bubble = document.createElement("div");
-      bubble.classList.add("bubble", "bot");
-      bubble.innerHTML = `
-        📄 Please upload your document before we continue: 
-        <input type="file" accept="image/*" onchange="handleFileUpload(event)">
-      `;
-      chatBox.appendChild(bubble);
-      chatBox.scrollTop = chatBox.scrollHeight;
+      addTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        const bubble = document.createElement("div");
+        bubble.classList.add("bubble", "bot");
+        bubble.innerHTML = `
+          📄 Please upload your document to proceed: 
+          <input type="file" accept="image/*" onchange="handleFileUpload(event)">
+        `;
+        chatBox.appendChild(bubble);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 1500);
     }
 
     function handleFileUpload(event) {
@@ -182,73 +328,107 @@
     }
 
     function showConfirmButton() {
-      if (pendingAction === "buy") {
-        addMessage(`<button onclick='confirmBuy()'>Confirm Purchase</button>`);
-      } else if (pendingAction === "sell") {
-        addMessage(`<button onclick='confirmSell()'>Confirm Sale</button>`);
-      } else if (pendingAction === "rent") {
-        addMessage(`<button onclick="confirmRent()">Confirm Rent</button>`);
-      }
+      addTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        if (pendingAction === "buy") {
+          addMessage(`<button class="btn buy" onclick='confirmBuy()'>Confirm Purchase</button>`);
+        } else if (pendingAction === "sell") {
+          addMessage(`<button class="btn sell" onclick='confirmSell()'>Confirm Sale</button>`);
+        } else if (pendingAction === "rent") {
+          addMessage(`<button class="btn rent" onclick="confirmRent()">Confirm Rent</button>`);
+        }
+      }, 1500);
     }
 
     function buyCar() {
       addMessage("Buy", "user");
-      addMessage("The cost of the car is $25,000.");
-      addFileUpload("buy");
+      addTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        addMessage("The cost of the car is $25,000.");
+        addFileUpload("buy");
+      }, 1500);
     }
+    
     function confirmBuy() {
       addMessage("Confirm Purchase", "user");
-      addMessage("✅ Purchase completed successfully!");
+      addTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        addMessage("✅ Purchase completed successfully!");
+      }, 1500);
     }
 
     function sellCar() {
       addMessage("Sell", "user");
-      addMessage("The selling price is $20,000.");
-      addFileUpload("sell");
+      addTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        addMessage("The selling price is $20,000.");
+        addFileUpload("sell");
+      }, 1500);
     }
+    
     function confirmSell() {
       addMessage("Confirm Sale", "user");
-      addMessage("✅ Car sold successfully!");
+      addTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        addMessage("✅ Car sold successfully!");
+      }, 1500);
     }
 
     function rentCar() {
       addMessage("Rent", "user");
-      addMessage(`
-        Here are some cars available for rent:
-        <div class="car-card">
-          <img src="https://images.unsplash.com/photo-1616788767015-f9d7f6209512?auto=format&fit=crop&w=800&q=80" alt="Tesla Model 3">
-          <h4>Tesla Model 3</h4>
-          <p>Electric, Autopilot, 300 miles range</p>
-          <p>Price: $80/day</p>
-          <button onclick="selectCar('Tesla Model 3')">Choose Tesla Model 3</button>
-        </div>
-        <div class="car-card">
-          <img src="https://images.unsplash.com/photo-1603384693873-8a8bf77ab8ed?auto=format&fit=crop&w=800&q=80" alt="BMW X5">
-          <h4>BMW X5</h4>
-          <p>Luxury SUV, 5 Seats, Automatic</p>
-          <p>Price: $120/day</p>
-          <button onclick="selectCar('BMW X5')">Choose BMW X5</button>
-        </div>
-        <div class="car-card">
-          <img src="https://images.unsplash.com/photo-1619451075033-7e49c72aa79c?auto=format&fit=crop&w=800&q=80" alt="Ford Mustang">
-          <h4>Ford Mustang</h4>
-          <p>Sports Car, V8 Engine, Convertible</p>
-          <p>Price: $150/day</p>
-          <button onclick="selectCar('Ford Mustang')">Choose Ford Mustang</button>
-        </div>
-      `);
+      addTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        addMessage(`
+          Here are some cars available for rent:
+          <div class="car-card">
+            <img src="https://cdn.pixabay.com/photo/2021/01/21/11/09/tesla-5937063_640.jpg">
+            <h4>Tesla Model 3</h4>
+            <p>Electric, Autopilot, 300 miles range</p>
+            <p>Price: $80/day</p>
+            <button onclick="selectCar('Tesla Model 3')">Choose Tesla Model 3</button>
+          </div>
+          <div class="car-card">
+            <img src="https://cdn.pixabay.com/photo/2016/02/22/20/22/bmw-1216469_640.jpg">
+            <h4>BMW X5</h4>
+            <p>Luxury SUV, 5 Seats, Automatic</p>
+            <p>Price: $120/day</p>
+            <button onclick="selectCar('BMW X5')">Choose BMW X5</button>
+          </div>
+          <div class="car-card">
+            <img src="https://cdn.pixabay.com/photo/2018/11/17/18/57/shelby-3821709_960_720.jpg">
+            <h4>Ford Mustang</h4>
+            <p>Sports Car, V8 Engine, Convertible</p>
+            <p>Price: $150/day</p>
+            <button onclick="selectCar('Ford Mustang')">Choose Ford Mustang</button>
+          </div>
+        `);
+      }, 1500);
     }
 
     function selectCar(car) {
       selectedCar = car;
       addMessage(`Selected: ${car}`, "user");
-      addMessage(`📌 You selected ${car}. Please upload your document to continue.`);
-      addFileUpload("rent");
+      addTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        addMessage(`📌 You selected ${car}. Please upload your document to continue.`);
+        addFileUpload("rent");
+      }, 1500);
     }
 
     function confirmRent() {
       addMessage("Confirm Rent", "user");
-      addMessage(`✅ You successfully rented a ${selectedCar}!`);
+      addTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        addMessage(`✅ You successfully rented a ${selectedCar}!`);
+      }, 1500);
     }
   </script>
  
